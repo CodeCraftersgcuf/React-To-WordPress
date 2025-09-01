@@ -96,6 +96,10 @@ function themeJson(){return JSON.stringify({
 function functionsPhp(slug){return `<?php
 function ${slug}_enqueue() {
   wp_enqueue_style('${slug}-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
+  $tw = get_template_directory() . '/assets/tailwind.css';
+  if ( file_exists( $tw ) ) {
+    wp_enqueue_style('${slug}-tailwind', get_template_directory_uri() . '/assets/tailwind.css', [], wp_get_theme()->get('Version'));
+  }
 }
 add_action('wp_enqueue_scripts', '${slug}_enqueue');
 

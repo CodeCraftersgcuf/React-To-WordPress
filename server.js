@@ -90,6 +90,11 @@ app.post('/convert', upload.single('zip'), async (req, res) => {
     // scaffold the WP theme (guarantees header/footer/front-page/page/single)
     await scaffoldTheme({ themeDir, themeName, themeSlug, templates });
 
+    // Build Tailwind CSS from the mapped HTML snippets
+    const htmlSnippets = templates.map(t => t.blockMarkup);
+    const { buildTailwind } = await import('./src/tailwindBuild.js');
+    await buildTailwind({ projectDir, themeDir, htmlSnippets });
+
     // zip and return
     const resultZip = path.join(outDir, `${themeSlug}.zip`);
     await zipDir(themeDir, resultZip);
